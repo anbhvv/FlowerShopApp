@@ -1,0 +1,59 @@
+﻿<UserControl x:Class="FlowerShopApp.Views.ProductsControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="165" Width="Auto">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Кнопки управления -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <Button x:Name="btnAdd" Content="➕ Добавить товар" Width="120" Height="35" Margin="5" 
+                    Background="#4CAF50" Foreground="White" FontWeight="Bold"/>
+            <Button x:Name="btnEdit" Content="✏️ Редактировать" Width="120" Height="35" Margin="5" 
+                    Background="#2196F3" Foreground="White" FontWeight="Bold"/>
+            <Button x:Name="btnDelete" Content="🗑️ Удалить" Width="100" Height="35" Margin="5" 
+                    Background="#F44336" Foreground="White" FontWeight="Bold"/>
+        </StackPanel>
+
+        <!-- Таблица товаров -->
+        <DataGrid x:Name="dgProducts" Grid.Row="2" 
+                  AutoGenerateColumns="False" 
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  AlternatingRowBackground="#F5F5F5"
+                  FontSize="13">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="200"/>
+                <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="120"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat=C}" Width="100">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="Green"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Остаток" Binding="{Binding Quantity}" Width="100">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="Blue"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Статусная строка внутри контрола -->
+        <Border Grid.Row="3" Background="#F0F0F0" Margin="0,10,0,0" Padding="5" CornerRadius="3">
+            <TextBlock x:Name="tbStatus" Text="✅ Готово" FontSize="11" Margin="0,20,0,-5"/>
+        </Border>
+    </Grid>
+</UserControl>
